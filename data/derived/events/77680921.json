@@ -1,13 +1,14 @@
 {
   "sensor_id": "77680921",
   "status": "ok",
-  "computed_at": "2026-12-04T05:47:30.961831Z",
+  "computed_at": "2026-12-05T14:04:34.135194Z",
   "first_t": "2025-07-26T08:31:24Z",
-  "last_t": "2026-11-18T12:49:25Z",
-  "n_samples": 9562,
+  "last_t": "2026-12-05T13:41:37Z",
+  "n_samples": 9627,
   "flag_counts": {
     "STEP": 4,
-    "TIMESTAMP_SUSPECT": 588
+    "STUCK": 4,
+    "TIMESTAMP_SUSPECT": 593
   },
   "values_set_aside": 0,
   "events": [
@@ -34,11 +35,11 @@
     {
       "type": "irregular_sampling",
       "t": "2025-07-26T08:41:14Z",
-      "t_end": "2026-11-16T17:00:30Z",
+      "t_end": "2026-12-04T08:57:19Z",
       "source": "detected",
       "severity": "warning",
       "confidence": null,
-      "detail": "588 interval(s) of type irregular_sampling",
+      "detail": "593 interval(s) of type irregular_sampling",
       "origin": "sampling"
     },
     {
@@ -160,6 +161,26 @@
       "confidence": null,
       "detail": "no sample for 3394.9 h (expected every 1830 s)",
       "origin": "sampling"
+    },
+    {
+      "type": "gap",
+      "t": "2026-11-18T12:49:25Z",
+      "t_end": "2026-12-04T08:39:47Z",
+      "source": "detected",
+      "severity": "info",
+      "confidence": null,
+      "detail": "no sample for 379.8 h (expected every 1830 s)",
+      "origin": "sampling"
+    },
+    {
+      "type": "low_battery",
+      "t": "2026-12-04T08:39:47Z",
+      "t_end": "2026-12-05T13:41:37Z",
+      "source": "detected",
+      "severity": "warning",
+      "confidence": null,
+      "detail": "low battery: 65 reading(s) below 3.3 V (lowest 2.6 V)",
+      "origin": "battery"
     }
   ]
 }

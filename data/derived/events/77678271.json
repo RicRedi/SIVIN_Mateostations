@@ -1,15 +1,16 @@
 {
   "sensor_id": "77678271",
   "status": "ok",
-  "computed_at": "2026-12-04T05:47:30.838544Z",
+  "computed_at": "2026-12-05T14:04:34.021524Z",
   "first_t": "2025-07-30T08:17:54Z",
-  "last_t": "2026-07-16T15:43:35Z",
-  "n_samples": 9571,
+  "last_t": "2026-12-05T13:58:37Z",
+  "n_samples": 9634,
   "flag_counts": {
     "OUT_OF_RANGE": 13,
     "SPIKE": 2,
     "STEP": 7,
-    "TIMESTAMP_SUSPECT": 9
+    "STUCK": 2,
+    "TIMESTAMP_SUSPECT": 14
   },
   "values_set_aside": 0,
   "events": [
@@ -36,11 +37,11 @@
     {
       "type": "irregular_sampling",
       "t": "2025-07-30T08:18:07Z",
-      "t_end": "2026-05-05T03:44:14Z",
+      "t_end": "2026-12-04T09:32:14Z",
       "source": "detected",
       "severity": "warning",
       "confidence": null,
-      "detail": "9 interval(s) of type irregular_sampling",
+      "detail": "14 interval(s) of type irregular_sampling",
       "origin": "sampling"
     },
     {
@@ -192,6 +193,26 @@
       "confidence": null,
       "detail": "temp_c level step -12.4 °C",
       "origin": "step"
+    },
+    {
+      "type": "gap",
+      "t": "2026-07-16T15:43:35Z",
+      "t_end": "2026-12-04T09:14:16Z",
+      "source": "detected",
+      "severity": "info",
+      "confidence": null,
+      "detail": "no sample for 3377.5 h (expected every 1830 s)",
+      "origin": "sampling"
+    },
+    {
+      "type": "low_battery",
+      "t": "2026-12-04T09:14:16Z",
+      "t_end": "2026-12-05T13:58:37Z",
+      "source": "detected",
+      "severity": "warning",
+      "confidence": null,
+      "detail": "low battery: 63 reading(s) below 3.3 V (lowest 2.7 V)",
+      "origin": "battery"
     }
   ]
 }
