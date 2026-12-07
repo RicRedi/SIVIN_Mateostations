@@ -95,7 +95,10 @@ describe('SensorMarkerLook texts', () => {
 
   it('says "bez hodnoty" without a value', () => {
     expect(look.accessibleName(sensor(null))).toBe('Čidlo A: bez hodnoty');
-    expect(look.detailLines(sensor(sample(null, false)))).toEqual(['bez hodnoty', '5. 12. 2026 14:00']);
+    // A sample without a temperature: no time and no "neaktuální, naposledy" suffix.
+    expect(look.detailLines(sensor(sample(null, false)))).toEqual(['bez hodnoty']);
+    expect(look.detailLines(sensor(sample(null, true)))).toEqual(['bez hodnoty']);
+    expect(look.accessibleName(sensor(sample(null, true)))).toBe('Čidlo A: bez hodnoty');
   });
 
   it('is translated', () => {

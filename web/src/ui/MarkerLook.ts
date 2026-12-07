@@ -90,8 +90,8 @@ export class SensorMarkerLook {
   }
 
   /**
-   * Tooltip lines below the label: the value (or "bez hodnoty") and, when there is a sample, its
-   * local time, prefixed "neaktuální, naposledy" when stale.
+   * Tooltip lines below the label: the value and its local time, prefixed "neaktuální, naposledy"
+   * when stale; just "bez hodnoty" when there is no valid temperature.
    */
   detailLines(sensor: SensorInfo): readonly string[] {
     const time = this.timeText(sensor.latest);
@@ -111,7 +111,7 @@ export class SensorMarkerLook {
   }
 
   private timeText(latest: LatestSample | null): string | null {
-    if (latest === null) {
+    if (latest?.temp_c === null || latest === null) {
       return null;
     }
     const time = this.i18n.formatDateTime(latest.t, this.timeZone);

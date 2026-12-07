@@ -117,6 +117,28 @@ In `/home/user/wt/wp-3.9/web` (Node 22):
   map (with tiles), an alternative is a lower fill opacity for stale markers, at the cost of the
   colour no longer matching the legend class exactly.
 
+## Follow-up after review
+
+Round 1 (APPROVE, commit 07700e4) left one minor finding and three nits; addressed:
+
+1. `MarkerLook.ts` — a sensor without a valid temperature now shows only "bez hodnoty": no
+   sample time and no "neaktuální, naposledy …" suffix, even if its last sample is stale
+   (tooltip and accessible name). Tests: `detailLines` / `accessibleName` for `temp_c: null`
+   with `stale` false and true. This replaces the deviation "still shows the sample time next to
+   'bez hodnoty'" above.
+2. `MapView.ts` — `render` computes the marker paint once and passes it to `style(paint)` and
+   `setRadius`.
+3. `MapLegend.ts` — the stale swatch is one mid-scale class colour (class 5 of 9, 10–15 °C,
+   `#fec44f`) with the 2 px dashed outline instead of the 9-colour gradient; test updated.
+   `docs/web.md` row updated.
+4. `web/scripts/screenshot.mjs` — the default Chromium is the newest
+   `chromium-<revision>/chrome-linux*/chrome` under `PLAYWRIGHT_BROWSERS_PATH` (default
+   `/opt/pw-browsers`), else Playwright's `executablePath()`, as in `screenshot-analytics.mjs`.
+   Not run (it takes the WP-3.1 screenshots); syntax checked with `node --check`.
+
+The demo manifest is unchanged. The screenshots were not retaken: the legend swatch in them
+still shows the gradient.
+
 ## Review
 
 **Round 1 — Verdict: APPROVE**

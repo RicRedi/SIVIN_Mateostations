@@ -7,7 +7,7 @@ import type { I18n } from '../i18n/I18n';
 import { CLUSTER_ICON_SIZE_PX, ClusterIcon } from './ClusterIcon';
 import { el } from './dom';
 import { MapLegend } from './MapLegend';
-import { MARKER_OUTLINE, MARKER_RADIUS_PX, readingOf, SensorMarkerLook } from './MarkerLook';
+import { MARKER_OUTLINE, MARKER_RADIUS_PX, type MarkerPaint, readingOf, SensorMarkerLook } from './MarkerLook';
 import type { TemperatureScale } from './palette';
 
 /** Free tile layers (no API key); attribution as required by the providers. */
@@ -92,7 +92,7 @@ export class MapView {
       iconCreateFunction: (cluster) => this.createClusterIcon(cluster),
     });
     for (const sensor of catalog.sensors) {
-      const marker = L.circleMarker([sensor.lat, sensor.lon], this.style(sensor, false));
+      const marker = L.circleMarker([sensor.lat, sensor.lon], this.style(this.markerLook.paint(sensor, false)));
       marker.on('click', (event: L.LeafletMouseEvent) => {
         onClick(sensor.id, event.originalEvent.ctrlKey || event.originalEvent.metaKey);
       });
@@ -122,8 +122,9 @@ export class MapView {
       const marker = this.markers.get(sensor.id);
       if (marker !== undefined) {
         const selected = selectedIds.includes(sensor.id);
-        marker.setStyle(this.style(sensor, selected));
-        marker.setRadius(this.markerLook.paint(sensor, selected).radiusPx);
+        const paint = this.markerLook.paint(sensor, selected);
+        marker.setStyle(this.style(paint));
+        marker.setRadius(paint.radiusPx);
         marker.bindTooltip(this.tooltip(sensor), { direction: 'top' });
         this.decorate(sensor, marker);
       }
@@ -203,8 +204,7 @@ export class MapView {
     }
   }
 
-  private style(sensor: SensorInfo, selected: boolean): L.CircleMarkerOptions {
-    const paint = this.markerLook.paint(sensor, selected);
+  private style(paint: MarkerPaint): L.CircleMarkerOptions {
     return {
       radius: paint.radiusPx,
       fillColor: paint.fillColor,

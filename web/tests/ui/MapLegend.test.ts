@@ -34,14 +34,13 @@ describe('MapLegend', () => {
     expect(swatch(0)?.className).toBe('map-legend__swatch');
   });
 
-  it('shows the stale style over the temperature colours and the no-value style in grey', () => {
+  it('shows the stale style on a mid-scale class colour and the no-value style in grey', () => {
     const rows = legend.rows();
     const stale = rows[9]?.querySelector('span');
     const noValue = rows[10]?.querySelector('span');
     expect(stale?.className).toBe('map-legend__swatch map-legend__swatch--stale');
-    expect(stale?.style.background).toContain('linear-gradient');
-    expect(stale?.style.background).toContain('rgb(8, 81, 156)');
-    expect(stale?.style.background).toContain('rgb(140, 45, 4)');
+    // Class 5 of 9 (index 4, [10, 15) °C) = #fec44f.
+    expect(stale?.style.background).toBe('rgb(254, 196, 79)');
     expect(noValue?.className).toBe('map-legend__swatch map-legend__swatch--no-value');
     // NO_VALUE_COLOR #7d7b74.
     expect(noValue?.style.background).toBe('rgb(125, 123, 116)');

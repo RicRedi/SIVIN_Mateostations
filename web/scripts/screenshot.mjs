@@ -1,19 +1,43 @@
 /**
  * Take the hand-off screenshots of the built portal with Playwright (Chromium).
  *
- * Prerequisite: `npm run build && npm run preview` running on PREVIEW_URL. Chromium comes from
- * CHROMIUM_PATH (default: the sandbox copy under /opt/pw-browsers); nothing is downloaded.
+ * Prerequisite: `npm run build && npm run preview` running on PREVIEW_URL. Chromium: CHROMIUM_PATH,
+ * else the newest `chromium-<revision>/chrome-linux<arch>/chrome` under PLAYWRIGHT_BROWSERS_PATH
+ * (default `/opt/pw-browsers`), else Playwright's own `executablePath()`; nothing is downloaded.
  * Map tiles are requested from the internet and may stay blank in an offline sandbox.
  *
  * Usage: `npm run screenshot` (from `web/`); writes to ../docs/wp_log/img/.
  */
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const PREVIEW_URL = process.env.PREVIEW_URL ?? 'http://localhost:4173/SIVIN_Mateostations/';
-const CHROMIUM_PATH = process.env.CHROMIUM_PATH ?? '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const BROWSERS_DIR = process.env.PLAYWRIGHT_BROWSERS_PATH ?? '/opt/pw-browsers';
+const CHROMIUM_DIR_PATTERN = /^chromium-(\d+)$/;
+
+/** The newest installed Chromium under BROWSERS_DIR, or null. */
+function installedChromium() {
+  if (!existsSync(BROWSERS_DIR)) {
+    return null;
+  }
+  const revisions = readdirSync(BROWSERS_DIR)
+    .map((name) => CHROMIUM_DIR_PATTERN.exec(name))
+    .filter((match) => match !== null)
+    .sort((a, b) => Number(b[1]) - Number(a[1]));
+  for (const [name] of revisions) {
+    for (const platform of readdirSync(join(BROWSERS_DIR, name)).filter((dir) => dir.startsWith('chrome-linux'))) {
+      const executable = join(BROWSERS_DIR, name, platform, 'chrome');
+      if (existsSync(executable)) {
+        return executable;
+      }
+    }
+  }
+  return null;
+}
+
+const CHROMIUM_PATH = process.env.CHROMIUM_PATH ?? installedChromium() ?? chromium.executablePath();
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'docs', 'wp_log', 'img');
 const TILE_TIMEOUT_MS = 3000;
 
