@@ -109,7 +109,8 @@ informative flags can be set) and `stale`. A sensor without any valid sample (fo
 **Staleness:** `stale` is `true` when `generated_at − t > site.stale_after_s`, default
 **36 h** (129 600 s): the pipeline runs once a day at 06:00 local time (Q5), so a healthy
 sensor's last sample is at most about 24 h old; 36 h tolerates one late or failed run before
-the map greys a sensor out. A sample exactly 36 h old is not stale. Because `stale` is frozen at
+the map marks a sensor stale (it keeps its temperature colour with a dashed outline,
+[web.md](web.md#colours)). A sample exactly 36 h old is not stale. Because `stale` is frozen at
 `generated_at`, the manifest also carries `stale_after_s` and the web marks a sample stale when it
 is older than that **at the time of viewing** (`SensorCatalog.build`), so a stopped pipeline
 shows up as stale too; the build-time `stale` stays for compatibility.
