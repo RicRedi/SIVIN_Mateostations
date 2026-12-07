@@ -119,4 +119,65 @@ In `/home/user/wt/wp-3.9/web` (Node 22):
 
 ## Review
 
-_Pending._
+**Round 1 — Verdict: APPROVE**
+
+Reviewer: independent agent, 2026-12-07, branch `wp/3.9-marker-last-value` at `afcfb68`.
+
+### Gates (re-run by the reviewer in `web/`)
+
+- `npm run lint` → clean.
+- `npm run typecheck` → clean.
+- `npm test` → 35 files, 358 tests passed; coverage lines 99.41 %, `MarkerLook.ts` 100 %,
+  `MapLegend.ts` 100 % lines / 83.33 % branches (unreachable `upperC ?? ''`), `ClusterIcon.ts`
+  100 % lines / 95.45 % branches.
+- `npm run build` → built.
+
+### Browser check (Chromium 1243, `vite preview`, Playwright, 1280 × 800 and 390 × 844)
+
+Synthetic copies of the built site outside the repository (not committed): 4 sensors as in the
+real network (77678271, 77680921, 77800065, 77799986), manifest with `stale_after_s` = 129 600 s.
+
+- **Variant A** (3 fresh, 30 min old; 77799986 stale since 2026-06-15 07:00 UTC, 22.4 °C):
+  stale marker fill `#ec7014` (class 20–25, hand-checked), `stroke-dasharray="4 3"`, width 2,
+  name "77799986 (VUT): 22,4 °C, neaktuální, naposledy 15. 6. 2026 9:00" (CEST correct);
+  fresh markers solid 1.5 px with their class colours. Cluster of the two fresh sensors (3.2, 4.1
+  → mean 3.65 °C) `#6baed6`, solid; at 390 px the 3-member cluster (mean 5.33 °C) `#9ecae1`, solid.
+- **Variant B** (all four 2 days old, `stale: false` in `latest.json`): all markers coloured and
+  dashed, "neaktuální, naposledy 5. 12. 2026 …" — so staleness is still judged against the
+  current time (`withStaleness`), not only the build-time flag. Clusters keep the mean colour
+  with `sensor-cluster--stale`, dashed border, name "Skupina čidel: 2, neaktuální – přiblížit".
+  With `#s=77678271` the stale cluster has both the dashed border and the blue 3 px selection
+  outline (`rgb(42, 120, 214)`), visually checked.
+- **Variant C** (three with `temp_c: null`, one absent from `latest.json`): markers grey
+  `#7d7b74`, dashed; cluster `sensor-cluster--no-value`, grey, "bez hodnoty"; English
+  translations correct.
+- Tooltip of a stale marker: label / "22,4 °C" / "neaktuální, naposledy …". Legend: 9 classes,
+  then "neaktuální (poslední hodnota)" (2 px dashed, strip of class colours) and "bez hodnoty"
+  (grey, dashed). No page errors; `scrollWidth` equals the viewport at both widths.
+
+Brief items checked: stale keeps colour ✓, grey only without value ✓, dashed outline + tooltip +
+accessible name ✓, cluster mean incl. stale / stale ring / grey only without any value /
+selection ring ✓, legend ✓, staleness against current time ✓, docs/README ✓, Files scope ✓ (all
+changed files inside the scope), no credentials or account data in the diff or screenshots.
+
+### Findings
+
+| Severity | File:line | Finding | Status |
+| --- | --- | --- | --- |
+| minor | `web/src/ui/MarkerLook.ts:118` | A sample with `temp_c: null` that is stale is named "…: bez hodnoty, neaktuální, naposledy 5. 12. 2026 11:47" (seen in variant C). "naposledy" next to "bez hodnoty" reads as if a value existed at that time. Suggest: for `freshness === 'none'` show the plain time (or drop the stale prefix), matching that the marker style ignores `stale` for no-value readings. Rare with real data (`latest.json` holds the last valid sample). | open |
+| nit | `web/src/ui/MapView.ts:126` | `paint()` is computed twice per marker (once in `style()`, once for `setRadius`); `style()` already returns `radius`. Suggest `marker.setRadius(style.radius)` from one paint. | open |
+| nit | `web/src/ui/MapLegend.ts:49` | The stale swatch is a 9-colour gradient in a ~12 px square; at legend size it reads as a multicolour blob rather than "any colour". Acceptable; the owner may prefer one neutral class colour with the dashed border. Matches the open question in this note. | open |
+
+No blocker or major findings.
+
+### Deviations assessment
+
+- Cluster accessible names ", neaktuální" / ", bez hodnoty": justified — makes the dashed ring
+  not a purely visual cue, in the spirit of the brief. Accept.
+- Time in the accessible name of current markers: required by the brief (label, value, time). Accept.
+- Time shown next to "bez hodnoty": pre-existing behaviour, but see the minor finding when combined
+  with the stale prefix.
+- No fixture change: verified the demo already contains stale and no-value sensors. Accept.
+- Out-of-scope note (demo `latest.json` not "last valid") is accurate. Also observed (not this WP):
+  the demo manifest has no `stale_after_s`, so demo markers dated 2026-10-01 show as current
+  today; `web/scripts/screenshot.mjs` defaults to a non-existent `chromium-1194` path.
