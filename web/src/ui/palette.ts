@@ -19,10 +19,10 @@ export const SENSOR_COLORS = [
 ] as const;
 
 /**
- * Fill for markers without a current value (stale or missing); always paired with a dashed
- * outline. Contrast against white 4.24:1.
+ * Fill for markers and cluster badges without any valid temperature; always paired with a dashed
+ * outline. A stale value keeps its temperature colour (WP-3.9). Contrast against white 4.24:1.
  */
-export const STALE_COLOR = '#7d7b74';
+export const NO_VALUE_COLOR = '#7d7b74';
 
 /** One class of the temperature legend: `[lowerC, upperC)`, open-ended where `null`. */
 export interface TemperatureClass {
@@ -76,6 +76,6 @@ export class TemperatureScale {
   /** Colour for `tempC`; a value equal to an edge belongs to the warmer class. */
   colorFor(tempC: number): string {
     const index = this.edgesC.filter((edge) => tempC >= edge).length;
-    return this.classes[index]?.color ?? STALE_COLOR;
+    return this.classes[index]?.color ?? NO_VALUE_COLOR;
   }
 }

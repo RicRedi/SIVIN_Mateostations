@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SENSOR_COLORS, STALE_COLOR, TEMPERATURE_COLORS, TemperatureScale } from '../../src/ui/palette';
+import { SENSOR_COLORS, NO_VALUE_COLOR, TEMPERATURE_COLORS, TemperatureScale } from '../../src/ui/palette';
 import { SensorColors } from '../../src/ui/SensorColors';
 
 /** WCAG 2 contrast ratio of two #rrggbb colours. */
@@ -16,8 +16,8 @@ function contrast(a: string, b: string): number {
 }
 
 describe('palette', () => {
-  it('every sensor line colour and the stale fill reach 3:1 against white', () => {
-    for (const color of [...SENSOR_COLORS, STALE_COLOR]) {
+  it('every sensor line colour and the no-value fill reach 3:1 against white', () => {
+    for (const color of [...SENSOR_COLORS, NO_VALUE_COLOR]) {
       expect(contrast(color, '#ffffff')).toBeGreaterThanOrEqual(3);
     }
   });

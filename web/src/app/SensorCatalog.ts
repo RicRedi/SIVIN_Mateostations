@@ -47,8 +47,8 @@ export class SensorCatalog {
    * Join the registry copy with manifest availability and `latest.json`.
    *
    * A latest sample is stale if the pipeline said so (`stale`, judged at `generated_at`) or if it
-   * is older than the manifest's `stale_after_s` at `nowS`, so the map greys sensors out even when
-   * the pipeline has stopped publishing (WP-3.2).
+   * is older than the manifest's `stale_after_s` at `nowS`, so the map marks sensors stale even
+   * when the pipeline has stopped publishing (WP-3.2).
    *
    * @param nowS - Current time in Unix seconds; the system clock by default.
    */

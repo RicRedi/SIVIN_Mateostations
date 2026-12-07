@@ -488,6 +488,8 @@ input {
   border-radius: 50%;
 }
 
+/* No current member: dashed outline (colour kept when stale, grey without any value). */
+.sensor-cluster--stale .sensor-cluster__body,
 .sensor-cluster--no-value .sensor-cluster__body {
   border-style: dashed;
 }
@@ -1003,8 +1005,10 @@ input {
   border: 1px solid #0b0b0b;
 }
 
-.map-legend__swatch--stale {
-  border-style: dashed;
+/* Same cue as the markers: a dashed outline, 2 px so the dashes stay visible on a small swatch. */
+.map-legend__swatch--stale,
+.map-legend__swatch--no-value {
+  border: 2px dashed #0b0b0b;
 }
 
 .status {

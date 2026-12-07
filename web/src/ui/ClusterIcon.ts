@@ -1,6 +1,8 @@
+import type { MessageKey } from '../i18n/cs';
 import type { I18n } from '../i18n/I18n';
 import { el } from './dom';
-import { STALE_COLOR, type TemperatureScale } from './palette';
+import { freshnessOf, type Freshness, type TemperatureReading } from './MarkerLook';
+import { NO_VALUE_COLOR, type TemperatureScale } from './palette';
 
 /** Diameter of a cluster badge on the map, px (a little larger than a selected marker). */
 export const CLUSTER_ICON_SIZE_PX = 34;
@@ -23,6 +25,7 @@ const HEX_RADIX = 16;
 
 const BASE_CLASS = 'sensor-cluster';
 const SELECTED_CLASS = 'sensor-cluster--selected';
+const STALE_CLASS = 'sensor-cluster--stale';
 const NO_VALUE_CLASS = 'sensor-cluster--no-value';
 
 /** WCAG relative luminance of a `#rrggbb` colour (0 = black, 1 = white). */
@@ -52,19 +55,38 @@ export function meanOfPresent(values: readonly (number | null)[]): number | null
   return present.length === 0 ? null : present.reduce((sum, value) => sum + value, 0) / present.length;
 }
 
+/** Freshness of a cluster: the best freshness of its members (`current` beats `stale` beats `none`). */
+export function clusterFreshness(readings: readonly TemperatureReading[]): Freshness {
+  const members = readings.map(freshnessOf);
+  if (members.includes('current')) {
+    return 'current';
+  }
+  return members.includes('stale') ? 'stale' : 'none';
+}
+
+/** Accessible name of a badge per cluster freshness. */
+const LABEL_KEYS = {
+  current: 'clusterLabel',
+  stale: 'clusterLabelStale',
+  none: 'clusterLabelNoValue',
+} as const satisfies Record<Freshness, MessageKey>;
+
 /** How a cluster badge looks. */
 export interface ClusterAppearance {
   readonly className: string;
+  /** `current` if any member is current, `stale` if all members with a value are stale, `none` if none has one. */
+  readonly freshness: Freshness;
   readonly background: string;
   readonly ink: string;
 }
 
 /**
  * A marker-cluster badge: the number of sensors, an accessible name ("Skupina čidel: 5 –
- * přiblížit"), and the colour of the **mean latest temperature** of the members on the same
- * scale as the single markers, so the temperature picture stays visible when zoomed out. Grey
- * with a dashed outline only when no member has a current value. A ring marks a cluster that
- * hides a selected sensor.
+ * přiblížit"), and the colour of the **mean last valid temperature** of the members, stale ones
+ * included (WP-3.9), on the same scale as the single markers, so the temperature picture stays
+ * visible when zoomed out. A dashed outline (and "neaktuální" in the name) when no member is
+ * current; grey only when no member has a value at all. A ring marks a cluster that hides a
+ * selected sensor.
  */
 export class ClusterIcon {
   constructor(
@@ -73,27 +95,30 @@ export class ClusterIcon {
   ) {}
 
   /**
-   * @param tempsC - Current temperature of each member in °C (`null` = stale or missing).
+   * @param readings - Last valid temperature (°C) of each member and whether it is stale.
    * @param selectedCount - Members that are selected.
    */
-  appearance(tempsC: readonly (number | null)[], selectedCount: number): ClusterAppearance {
-    const meanC = meanOfPresent(tempsC);
-    const background = meanC === null ? STALE_COLOR : this.scale.colorFor(meanC);
+  appearance(readings: readonly TemperatureReading[], selectedCount: number): ClusterAppearance {
+    const meanC = meanOfPresent(readings.map((reading) => reading.tempC));
+    const background = meanC === null ? NO_VALUE_COLOR : this.scale.colorFor(meanC);
+    const freshness = clusterFreshness(readings);
     const classes = [BASE_CLASS];
-    if (meanC === null) {
+    if (freshness === 'stale') {
+      classes.push(STALE_CLASS);
+    } else if (freshness === 'none') {
       classes.push(NO_VALUE_CLASS);
     }
     if (selectedCount > 0) {
       classes.push(SELECTED_CLASS);
     }
-    return { className: classes.join(' '), background, ink: inkFor(background) };
+    return { className: classes.join(' '), freshness, background, ink: inkFor(background) };
   }
 
   /** Badge content: the count for sight, the accessible name for screen readers. */
   content(count: number, appearance: ClusterAppearance): HTMLElement {
     const body = el('span', { class: 'sensor-cluster__body' }, [
       el('span', { 'aria-hidden': 'true' }, [String(count)]),
-      el('span', { class: 'visually-hidden' }, [this.i18n.t('clusterLabel', { count })]),
+      el('span', { class: 'visually-hidden' }, [this.i18n.t(LABEL_KEYS[appearance.freshness], { count })]),
     ]);
     body.style.background = appearance.background;
     body.style.color = appearance.ink;
