@@ -1,15 +1,15 @@
 {
   "sensor_id": "77678271",
   "status": "ok",
-  "computed_at": "2026-12-06T14:14:49.216697Z",
+  "computed_at": "2026-12-07T10:36:29.818765Z",
   "first_t": "2025-07-30T08:17:54Z",
-  "last_t": "2026-12-06T13:55:30Z",
-  "n_samples": 9682,
+  "last_t": "2026-12-07T10:22:48Z",
+  "n_samples": 9723,
   "flag_counts": {
     "OUT_OF_RANGE": 13,
     "SPIKE": 2,
     "STEP": 7,
-    "STUCK": 51,
+    "STUCK": 77,
     "TIMESTAMP_SUSPECT": 14
   },
   "values_set_aside": 0,
@@ -207,11 +207,11 @@
     {
       "type": "low_battery",
       "t": "2026-12-04T09:14:16Z",
-      "t_end": "2026-12-06T13:55:30Z",
+      "t_end": "2026-12-07T10:22:48Z",
       "source": "detected",
       "severity": "warning",
       "confidence": null,
-      "detail": "low battery: 111 reading(s) below 3.3 V (lowest 2.7 V)",
+      "detail": "low battery: 152 reading(s) below 3.3 V (lowest 2.7 V)",
       "origin": "battery"
     }
   ]
