@@ -43,7 +43,8 @@ provider portal ─► sivin fetch ─► ingest (parse, validate) ─► store 
   track (two-level grouping), variety and status (`active` / `retired`).
 - **Alignment:** pairing of series from several sensors with different clocks for comparison.
 - **Climate indices:** 17 viticultural indices per sensor and season (see below).
-- **Map portal:** map of the sensors (OpenStreetMap, clustering of nearby markers), sensor picker
+- **Map portal:** map of the sensors (OpenStreetMap, clustering of nearby markers; markers
+  coloured by the last valid temperature, with a dashed outline when it is stale), sensor picker
   with search grouped by municipality → vineyard track, comparison of up to 8 sensors in one
   temperature/humidity chart, sensor card with latest values and a button that copies the GPS
   position for navigation. The chart can be maximised into a dialog with all its controls,

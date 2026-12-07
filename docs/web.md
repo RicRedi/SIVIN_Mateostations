@@ -45,8 +45,9 @@ main.ts  (composition root: builds every object, injects collaborators through c
   │             AnalyticsCatalog, AnalyticsLoader, AnalyticsPresenter, IndexDocs   (no DOM)
   ├─ state/     Store<T>, AppState, GroupSelection, QuantitySelection, HashStateCodec (no DOM)
   ├─ i18n/      I18n, LanguagePreference, cs/de/en dictionaries, analyticsTerms
-  └─ ui/        App, HeaderView, MapView, ClusterIcon, SensorPanel, TimeWindowControl,
-                SeriesChart, ChartModel, ZoomPanPlugin, WetnessBands, EventMarkers,
+  └─ ui/        App, HeaderView, MapView, MarkerLook, MapLegend, ClusterIcon, SensorPanel,
+                TimeWindowControl, SeriesChart, ChartModel, ZoomPanPlugin, WetnessBands,
+                EventMarkers,
                 ChartToolbar, ChartDialog, QuantityControl, QuantityLabels, ChartCsv,
                 FileDownload, SensorColors, HashSync, palette, dom,
                 AnalyticsSection, IndexCardsView, RiskStripView, RecordsView, IndexFormat
@@ -83,14 +84,16 @@ globals or singletons; `main.ts` is the only place that touches `window`, `fetch
 | `app/ChartPresenter` | Resolves the window from the state (falling back to the default window if a spec cannot be resolved), shows "loading", the data or an error; drops responses of superseded requests. |
 | `state/Store`, `AppState`, `HashStateCodec` | Observable immutable state (selection, window, resolution, shown chart quantities, language) and its URL-hash form, e.g. `#s=77678271,77680921&w=7d&r=hourly&lang=cs`, `#w=season&y=2026`, `#w=custom&from=2026-06-01&to=2026-06-15`, `#…&q=temp_c,dew_point_c,vpd_kpa`. `r` is omitted for automatic resolution, `q` for the default temperature + humidity (`q=` = nothing shown). Store notifications are not re-entrant: an update made inside a listener is applied at once but notified after the current change. The codec accepts only real calendar dates (they must round-trip through `Date`) and years 2000–2100; anything else in the hash is ignored. |
 | `i18n/I18n`, `LanguagePreference` | UI strings cs (default) / de / en, manifest labels, number/date formatting. Lookup: language → Czech → key. The language is stored in `localStorage` (every access in `try/catch`). Priority at start: URL hash → stored preference → Czech. |
-| `ui/MapView` | Leaflet map, OSM tiles (layer switch to OpenTopoMap), fit to sensors, circle markers coloured by latest temperature, grey with dashed outline when `stale` or missing, tooltip (label, value, local time), legend as a `<details>` element (collapsed by default below 600 px). Click selects one sensor, ctrl/⌘-click toggles it in the comparison. Markers are keyboard controls: `role="button"`, in the tab order, accessible name "label: value", `aria-pressed` for the selection; Enter/Space selects, Ctrl/⌘ + Enter/Space compares. **Clustering** (`leaflet.markercluster`, see *Clustering* below): markers closer than `CLUSTER_RADIUS_PX` (42 px) on screen merge into a badge with the count, coloured by the **mean latest temperature** of its members on the marker scale; a click on a badge, or Enter on a focused one, zooms in to its sensors (at the highest zoom it spreads them). A badge that hides a selected sensor has a blue ring. Leaflet re-creates a marker's element when it leaves a cluster, so the keyboard attributes are re-applied on every `add`. |
-| `ui/ClusterIcon` | Content of a cluster badge: the count, an accessible name ("Skupina čidel: 5 – přiblížit"), the colour (below) and the selection ring. |
+| `ui/MapView` | Leaflet map, OSM tiles (layer switch to OpenTopoMap), fit to sensors, circle markers styled by `SensorMarkerLook` (below), tooltip (label, value, local time of the sample, "neaktuální, naposledy …" when stale; only "bez hodnoty" without a valid temperature), legend (`MapLegend`) as a `<details>` element (collapsed by default below 600 px). Click selects one sensor, ctrl/⌘-click toggles it in the comparison. Markers are keyboard controls: `role="button"`, in the tab order, accessible name "label: value, time" (e.g. "90000203 (demo): 16,4 °C, neaktuální, naposledy 20. 9. 2026 9:35"), `aria-pressed` for the selection; Enter/Space selects, Ctrl/⌘ + Enter/Space compares. **Clustering** (`leaflet.markercluster`, see *Clustering* below): markers closer than `CLUSTER_RADIUS_PX` (42 px) on screen merge into a badge with the count, coloured by the **mean last valid temperature** of its members (stale ones included) on the marker scale; a click on a badge, or Enter on a focused one, zooms in to its sensors (at the highest zoom it spreads them). A badge that hides a selected sensor has a blue ring. Leaflet re-creates a marker's element when it leaves a cluster, so the keyboard attributes are re-applied on every `add`. |
+| `ui/MarkerLook` | `SensorMarkerLook`: paint (radius, fill, outline width, dash) and texts (tooltip lines, accessible name) of one marker; `TemperatureReading`, `readingOf`, `freshnessOf` (`current` / `stale` / `none`). Fill = scale colour of the last valid temperature, stale or not; stale = same fill, 2 px dashed outline; no valid temperature = grey `NO_VALUE_COLOR`, 2 px dashed outline (WP-3.9). |
+| `ui/MapLegend` | Legend rows: the 9 temperature classes warmest first, "neaktuální (poslední hodnota)" (dashed outline on the mid-scale class colour `#fec44f`) and "bez hodnoty" (grey, dashed). |
+| `ui/ClusterIcon` | Content of a cluster badge: the count, an accessible name ("Skupina čidel: 5 – přiblížit"; ", neaktuální" or ", bez hodnoty" when no member is current), the colour (below) and the selection ring. |
 | `state/QuantitySelection` | Normalising (known ids, canonical order, at most one extra-axis quantity) and toggling the shown quantities. |
 | `ui/SensorPanel` | Right-hand panel (bottom sheet ≤ 760 px, collapsible): sensor picker, metadata (incl. municipality and track) and latest values of the selected sensors, time-window controls, chart quantities, chart. |
 | `ui/picker/SensorPicker` | Sensor selection that scales to larger networks (WP-3.5), details below. |
 | `ui/picker/PickerTree` | The grouped checkbox list (composite of group nodes and sensor rows). The DOM is built once; `update` only shows, hides and checks, so focus stays where it is while typing or toggling. |
 | `ui/picker/ModalSheet` | Makes the open panel modal in the phone layout: `role="dialog"`, `aria-modal="true"`, every other part of the page `inert`, Tab / Shift+Tab wrap inside the sheet; all undone on close. |
-| `ui/ClusterIcon` (colours) | `appearance(tempsC, selectedCount)`: mean of the members' current temperatures (stale or missing ones ignored) on `TemperatureScale`; grey `STALE_COLOR` with a dashed ring only when no member has a value; text dark or white, whichever has the higher WCAG contrast (`inkFor`). |
+| `ui/ClusterIcon` (colours) | `appearance(readings, selectedCount)`: mean of the members' last valid temperatures (stale ones included, members without a value ignored) on `TemperatureScale`; dashed ring (`sensor-cluster--stale`) when no member is current; grey `NO_VALUE_COLOR` with a dashed ring (`sensor-cluster--no-value`) only when no member has a value; text dark or white, whichever has the higher WCAG contrast (`inkFor`). |
 | `ui/picker/SensorChips` | The selected sensors as removable chips in their line colour, in selection order; they double as the chart legend. |
 | `ui/TimeWindowControl` | Preset buttons (`aria-pressed`), season year, custom from–to form, resolution selector whose "automatic" entry names the resolution it picks, and a line with the concrete window and resolution actually shown ("Zobrazeno 24. 9. 2026 0:00 – 30. 9. 2026 23:59 · Surová data"; the end shown is the last minute inside the half-open window). |
 | `ui/SeriesChart` | uPlot chart of the shown quantities: temperature and dew point on the left axis (°C), relative humidity on the right axis (%), at most one more quantity on a third axis, leaf wetness as bands; one colour per compared sensor, one line style per quantity; x axis in the display time zone, resizes with its container (fills the dialog), per-sensor load errors above it. Only the canvas has `role="img"` and a name; the legend table and event buttons stay in the accessibility tree. |
@@ -164,10 +167,11 @@ badges, many of them overlapping, because a badge is larger than a marker; 44 px
 and 60 px 8 (screenshot `WP-3.5-200-sensors-map.png`, 42 px). Change the constant to cluster
 more or less aggressively.
 
-A badge is coloured by the **mean latest temperature** of its members (only current values:
-stale and missing ones are ignored) on the same scale as the markers, so the temperature
-picture stays visible when zoomed out. It is grey with a dashed ring only when no member has a
-current value. Text is dark or white, whichever contrasts more.
+A badge is coloured by the **mean last valid temperature** of its members (stale values
+included, members without a value ignored; WP-3.9) on the same scale as the markers, so the
+temperature picture stays visible when zoomed out. It has a dashed ring when no member is
+current (all stale, or stale and without a value) and is grey with a dashed ring only when no
+member has a value at all. Text is dark or white, whichever contrasts more.
 
 ### Time windows and resolution
 
@@ -223,7 +227,12 @@ cards it replaces on re-render.
   base temperature of grapevine growing-degree days) four blues from ColorBrewer "Blues", from
   10 °C up five yellow-orange-browns from ColorBrewer "YlOrBr". There is no near-white class, so a
   marker never looks empty; blue/orange is the pair best kept under colour-vision deficiency.
-  Stale/missing = grey fill `#7d7b74` with a dashed outline (not colour alone).
+  Markers show the **last valid temperature** from `latest.json` whether or not it is stale
+  (owner request 2026-12-07, WP-3.9: with the sensors indoors the newest valid samples were
+  days old and every marker was grey). Stale = the class colour with a 2 px dashed outline, and
+  "neaktuální, naposledy <local date time>" in the tooltip and the accessible name (not colour
+  alone); no valid temperature = grey fill `#7d7b74` (`NO_VALUE_COLOR`) with a dashed outline.
+  Screenshots: `docs/wp_log/img/WP-3.9-*.png`.
 - Chart: up to 8 compared sensors; temperature solid, humidity dashed. Line colours, checked with
   the dataviz palette validator (light surface `#fcfcfb`; worst adjacent CVD ΔE 8.6, normal-vision
   ΔE 15.8) and all ≥ 3:1 against white (WCAG 1.4.11):
@@ -573,7 +582,7 @@ What the real data look like to the portal:
 - **Staleness at viewing time.** The manifest carries `stale_after_s`; `SensorCatalog.build`
   marks a latest sample stale if `latest.json` says so **or** if it is older than
   `stale_after_s` at the current time (`withStaleness`), so a pipeline that stopped publishing
-  still greys the sensors out. Without `stale_after_s` (older data) only the build-time
+  still marks the sensors stale (dashed outline; the colour stays, WP-3.9). Without `stale_after_s` (older data) only the build-time
   `stale` counts.
 - A sensor without a valid sample (e.g. off site the whole time) is missing from `latest.json`
   and is drawn grey on the map.
@@ -622,10 +631,10 @@ The contract fixes the raw columns to `temp_c` and `rh_pct` and the daily column
 `npm test` runs Vitest with V8 coverage over `src/**` and fails below 85 % of lines. Excluded
 from coverage, because they are thin glue over Leaflet, uPlot/canvas or the page bootstrap and
 are checked in a real browser instead: `src/main.ts`, `src/ui/MapView.ts` (including the
-clustering glue), `src/ui/SeriesChart.ts`. The chart's logic lives in tested classes
+clustering glue; marker look and legend live in the tested `MarkerLook` and `MapLegend`), `src/ui/SeriesChart.ts`. The chart's logic lives in tested classes
 (`ChartModel`, `ZoomPanPlugin` with a fake uPlot, `ViewRange`, `ChartCsv`, `WetnessBands`,
 `ChartDialog`, `ChartToolbar`, `QuantityControl`); the indicators are tested in
 `tests/analytics.test.ts` (domain, hand-computed) and `tests/ui/analytics.test.ts` (jsdom). The picker logic (`SensorGrouping`, `SensorQuery`,
-`GroupSelection`) has unit tests; `SensorPicker`, `PickerTree`, `SensorChips` and `ClusterIcon`
+`GroupSelection`) has unit tests; `SensorPicker`, `PickerTree`, `SensorChips`, `ClusterIcon`, `MarkerLook` and `MapLegend`
 are tested under jsdom on the 20-sensor fixture. `App` (with stub views), `EventMarkers` (with a fake uPlot) and the
 other DOM components are tested under jsdom.
