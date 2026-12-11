@@ -1,10 +1,10 @@
 {
   "sensor_id": "77680921",
   "status": "ok",
-  "computed_at": "2026-12-10T20:39:36.578451Z",
+  "computed_at": "2026-12-11T21:45:36.075462Z",
   "first_t": "2025-07-26T08:31:24Z",
-  "last_t": "2026-12-10T20:22:42Z",
-  "n_samples": 9887,
+  "last_t": "2026-12-11T21:43:14Z",
+  "n_samples": 9939,
   "flag_counts": {
     "SPIKE": 1,
     "STEP": 4,
@@ -176,11 +176,11 @@
     {
       "type": "low_battery",
       "t": "2026-12-04T08:39:47Z",
-      "t_end": "2026-12-10T20:22:42Z",
+      "t_end": "2026-12-11T21:43:14Z",
       "source": "detected",
       "severity": "warning",
       "confidence": null,
-      "detail": "low battery: 325 reading(s) below 3.3 V (lowest 2.6 V)",
+      "detail": "low battery: 377 reading(s) below 3.3 V (lowest 2.6 V)",
       "origin": "battery"
     },
     {
@@ -200,7 +200,7 @@
       "source": "detected",
       "severity": "warning",
       "confidence": 0.5,
-      "detail": "retrieval without a later redeployment; not applied: outdoor → indoor: level -0.9 °C, daily spread x0.1, humidity -3 %, votes 2/4",
+      "detail": "retrieval without a later redeployment; not applied: outdoor → indoor: level -0.9 °C, daily spread x0.1, humidity -2 %, votes 2/4",
       "origin": "deployment"
     }
   ]
