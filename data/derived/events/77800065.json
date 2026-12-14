@@ -1,12 +1,12 @@
 {
   "sensor_id": "77800065",
   "status": "ok",
-  "computed_at": "2026-12-13T19:46:11.462976Z",
+  "computed_at": "2026-12-14T22:02:52.999444Z",
   "first_t": "2025-07-30T08:15:25Z",
-  "last_t": "2026-12-13T19:44:02Z",
-  "n_samples": 9293,
+  "last_t": "2026-12-14T21:44:14Z",
+  "n_samples": 9346,
   "flag_counts": {
-    "STEP": 9,
+    "STEP": 10,
     "STUCK": 79,
     "TIMESTAMP_SUSPECT": 27
   },
@@ -235,11 +235,11 @@
     {
       "type": "low_battery",
       "t": "2026-12-04T08:51:50Z",
-      "t_end": "2026-12-13T19:44:02Z",
+      "t_end": "2026-12-14T21:44:14Z",
       "source": "detected",
       "severity": "warning",
       "confidence": null,
-      "detail": "low battery: 464 reading(s) below 3.3 V (lowest 2.4 V)",
+      "detail": "low battery: 517 reading(s) below 3.3 V (lowest 2.4 V)",
       "origin": "battery"
     },
     {
@@ -279,8 +279,18 @@
       "source": "detected",
       "severity": "warning",
       "confidence": 0.5,
-      "detail": "retrieval without a later redeployment; not applied: outdoor → indoor: level -0.9 °C, daily spread x0.1, humidity -2 %, votes 2/4",
+      "detail": "only the retrieval of a possible indoor period is confirmed: outdoor → indoor: level -0.9 °C, daily spread x0.1, humidity -2 %, votes 2/4",
       "origin": "deployment"
+    },
+    {
+      "type": "step",
+      "t": "2026-12-14T08:59:05Z",
+      "t_end": null,
+      "source": "detected",
+      "severity": "info",
+      "confidence": null,
+      "detail": "temp_c level step +3.8 °C",
+      "origin": "step"
     }
   ]
 }

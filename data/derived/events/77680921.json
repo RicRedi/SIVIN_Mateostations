@@ -1,13 +1,13 @@
 {
   "sensor_id": "77680921",
   "status": "ok",
-  "computed_at": "2026-12-13T19:46:11.241575Z",
+  "computed_at": "2026-12-14T22:02:52.766131Z",
   "first_t": "2025-07-26T08:31:24Z",
-  "last_t": "2026-12-13T19:31:33Z",
-  "n_samples": 10033,
+  "last_t": "2026-12-14T21:49:49Z",
+  "n_samples": 10087,
   "flag_counts": {
     "SPIKE": 1,
-    "STEP": 4,
+    "STEP": 5,
     "STUCK": 79,
     "TIMESTAMP_SUSPECT": 593
   },
@@ -176,11 +176,11 @@
     {
       "type": "low_battery",
       "t": "2026-12-04T08:39:47Z",
-      "t_end": "2026-12-13T19:31:33Z",
+      "t_end": "2026-12-14T21:49:49Z",
       "source": "detected",
       "severity": "warning",
       "confidence": null,
-      "detail": "low battery: 471 reading(s) below 3.3 V (lowest 2.6 V)",
+      "detail": "low battery: 525 reading(s) below 3.3 V (lowest 2.6 V)",
       "origin": "battery"
     },
     {
@@ -190,18 +190,28 @@
       "source": "detected",
       "severity": "warning",
       "confidence": 0.5,
-      "detail": "only the deployment of a possible indoor period is confirmed: indoor → outdoor: level -0.8 °C, daily spread x3.4, humidity +12 %, votes 2/4",
+      "detail": "only the deployment of a possible indoor period is confirmed: indoor → outdoor: level -0.9 °C, daily spread x3.4, humidity +13 %, votes 2/4",
       "origin": "deployment"
     },
     {
-      "type": "unconfirmed_transition",
+      "type": "unlogged_off_site",
       "t": "2026-12-09T18:32:53Z",
-      "t_end": null,
+      "t_end": "2026-12-12T17:13:00Z",
       "source": "detected",
       "severity": "warning",
       "confidence": 0.5,
-      "detail": "retrieval without a later redeployment; not applied: outdoor → indoor: level -1.0 °C, daily spread x0.1, humidity -2 %, votes 2/4",
+      "detail": "possible unlogged off-site period 2026-12-09 19:32 CET (18:32 UTC) - 2026-12-12 18:13 CET (17:13 UTC) (indoor → outdoor: level +2.5 °C, daily spread x3.4, humidity +5 %, votes 2/4); if the sensor was not in the vineyard, add an entry to sensors/offsite_log.yaml with from: \"2026-12-09T19:32+01:00\" and to: \"2026-12-12T18:13+01:00\"",
       "origin": "deployment"
+    },
+    {
+      "type": "step",
+      "t": "2026-12-14T09:10:07Z",
+      "t_end": null,
+      "source": "detected",
+      "severity": "info",
+      "confidence": null,
+      "detail": "temp_c level step +3.8 °C",
+      "origin": "step"
     }
   ]
 }
