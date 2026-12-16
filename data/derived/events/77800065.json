@@ -1,13 +1,13 @@
 {
   "sensor_id": "77800065",
   "status": "ok",
-  "computed_at": "2026-12-14T22:02:52.999444Z",
+  "computed_at": "2026-12-16T00:57:32.632035Z",
   "first_t": "2025-07-30T08:15:25Z",
-  "last_t": "2026-12-14T21:44:14Z",
-  "n_samples": 9346,
+  "last_t": "2026-12-16T00:43:15Z",
+  "n_samples": 9401,
   "flag_counts": {
     "STEP": 10,
-    "STUCK": 79,
+    "STUCK": 116,
     "TIMESTAMP_SUSPECT": 27
   },
   "values_set_aside": 0,
@@ -235,11 +235,11 @@
     {
       "type": "low_battery",
       "t": "2026-12-04T08:51:50Z",
-      "t_end": "2026-12-14T21:44:14Z",
+      "t_end": "2026-12-16T00:43:15Z",
       "source": "detected",
       "severity": "warning",
       "confidence": null,
-      "detail": "low battery: 517 reading(s) below 3.3 V (lowest 2.4 V)",
+      "detail": "low battery: 572 reading(s) below 3.3 V (lowest 2.4 V)",
       "origin": "battery"
     },
     {
@@ -273,13 +273,13 @@
       "origin": "step"
     },
     {
-      "type": "unconfirmed_transition",
+      "type": "unlogged_off_site",
       "t": "2026-12-09T19:01:59Z",
-      "t_end": null,
+      "t_end": "2026-12-12T17:14:17Z",
       "source": "detected",
       "severity": "warning",
       "confidence": 0.5,
-      "detail": "only the retrieval of a possible indoor period is confirmed: outdoor → indoor: level -0.9 °C, daily spread x0.1, humidity -2 %, votes 2/4",
+      "detail": "possible unlogged off-site period 2026-12-09 20:01 CET (19:01 UTC) - 2026-12-12 18:14 CET (17:14 UTC) (indoor → outdoor: level +2.0 °C, daily spread x2.5, humidity +7 %, votes 2/4); if the sensor was not in the vineyard, add an entry to sensors/offsite_log.yaml with from: \"2026-12-09T20:01+01:00\" and to: \"2026-12-12T18:14+01:00\"",
       "origin": "deployment"
     },
     {

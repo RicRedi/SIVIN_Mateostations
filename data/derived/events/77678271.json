@@ -1,15 +1,15 @@
 {
   "sensor_id": "77678271",
   "status": "ok",
-  "computed_at": "2026-12-14T22:02:52.612901Z",
+  "computed_at": "2026-12-16T00:57:32.312522Z",
   "first_t": "2025-07-30T08:17:54Z",
-  "last_t": "2026-12-14T21:33:39Z",
-  "n_samples": 10079,
+  "last_t": "2026-12-15T22:32:59Z",
+  "n_samples": 10126,
   "flag_counts": {
     "OUT_OF_RANGE": 13,
     "SPIKE": 3,
     "STEP": 7,
-    "STUCK": 77,
+    "STUCK": 112,
     "TIMESTAMP_SUSPECT": 14
   },
   "values_set_aside": 0,
@@ -207,11 +207,11 @@
     {
       "type": "low_battery",
       "t": "2026-12-04T09:14:16Z",
-      "t_end": "2026-12-14T21:33:39Z",
+      "t_end": "2026-12-15T22:32:59Z",
       "source": "detected",
       "severity": "warning",
       "confidence": null,
-      "detail": "low battery: 508 reading(s) below 3.3 V (lowest 2.6 V)",
+      "detail": "low battery: 555 reading(s) below 3.3 V (lowest 2.5 V)",
       "origin": "battery"
     },
     {
@@ -221,7 +221,7 @@
       "source": "detected",
       "severity": "warning",
       "confidence": 0.5,
-      "detail": "only the deployment of a possible indoor period is confirmed: indoor → outdoor: level -0.8 °C, daily spread x4.0, humidity +13 %, votes 2/4",
+      "detail": "only the deployment of a possible indoor period is confirmed: indoor → outdoor: level -0.6 °C, daily spread x4.1, humidity +12 %, votes 2/4",
       "origin": "deployment"
     },
     {
@@ -231,7 +231,7 @@
       "source": "detected",
       "severity": "warning",
       "confidence": 0.5,
-      "detail": "only the retrieval of a possible indoor period is confirmed: outdoor → indoor: level -0.9 °C, daily spread x0.1, humidity -3 %, votes 2/4",
+      "detail": "only the retrieval of a possible indoor period is confirmed: outdoor → indoor: level -1.1 °C, daily spread x0.1, humidity -2 %, votes 2/4",
       "origin": "deployment"
     }
   ]
