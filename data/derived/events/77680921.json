@@ -1,10 +1,10 @@
 {
   "sensor_id": "77680921",
   "status": "ok",
-  "computed_at": "2026-12-17T11:29:45.602368Z",
+  "computed_at": "2026-12-18T10:58:35.934103Z",
   "first_t": "2025-07-26T08:31:24Z",
-  "last_t": "2026-12-17T11:12:40Z",
-  "n_samples": 10213,
+  "last_t": "2026-12-18T10:35:16Z",
+  "n_samples": 10261,
   "flag_counts": {
     "SPIKE": 1,
     "STEP": 5,
@@ -176,11 +176,11 @@
     {
       "type": "low_battery",
       "t": "2026-12-04T08:39:47Z",
-      "t_end": "2026-12-17T11:12:40Z",
+      "t_end": "2026-12-18T10:35:16Z",
       "source": "detected",
       "severity": "warning",
       "confidence": null,
-      "detail": "low battery: 651 reading(s) below 3.3 V (lowest 2.6 V)",
+      "detail": "low battery: 699 reading(s) below 3.3 V (lowest 2.6 V)",
       "origin": "battery"
     },
     {
@@ -194,13 +194,13 @@
       "origin": "deployment"
     },
     {
-      "type": "unlogged_off_site",
+      "type": "unconfirmed_transition",
       "t": "2026-12-09T18:32:53Z",
-      "t_end": "2026-12-12T17:13:00Z",
+      "t_end": null,
       "source": "detected",
       "severity": "warning",
       "confidence": 0.5,
-      "detail": "possible unlogged off-site period 2026-12-09 19:32 CET (18:32 UTC) - 2026-12-12 18:13 CET (17:13 UTC) (indoor → outdoor: level +2.2 °C, daily spread x2.4, humidity +6 %, votes 2/4); if the sensor was not in the vineyard, add an entry to sensors/offsite_log.yaml with from: \"2026-12-09T19:32+01:00\" and to: \"2026-12-12T18:13+01:00\"",
+      "detail": "retrieval without a later redeployment; not applied: outdoor → indoor: level -0.9 °C, daily spread x0.1, humidity -3 %, votes 2/4",
       "origin": "deployment"
     },
     {
@@ -212,16 +212,6 @@
       "confidence": null,
       "detail": "temp_c level step +3.8 °C",
       "origin": "step"
-    },
-    {
-      "type": "unconfirmed_transition",
-      "t": "2026-12-14T09:39:20Z",
-      "t_end": null,
-      "source": "detected",
-      "severity": "warning",
-      "confidence": 0.5,
-      "detail": "retrieval without a later redeployment; not applied: outdoor → indoor: level +2.2 °C, daily spread x0.5, humidity -14 %, votes 2/4",
-      "origin": "deployment"
     }
   ]
 }
