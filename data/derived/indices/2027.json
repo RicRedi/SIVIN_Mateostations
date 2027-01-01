@@ -1,0 +1,953 @@
+{
+  "season": 2027,
+  "data_from": "2026-01-01",
+  "data_to": "2027-12-31",
+  "sensors": {
+    "77678271": {
+      "bedd": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "botrytis_broome": {
+        "value": null,
+        "unit": "1",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": true,
+        "details": {},
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "budburst": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": true,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 181,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "cool_night": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "dew_point": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "dtr_ripening": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "window_start": "2027-08-01",
+          "window_end": "2027-09-30"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "frost": {
+        "value": null,
+        "unit": "h",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gdd_winkler": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gfv": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 245,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gsr": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gst": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "heat_hours": {
+        "value": null,
+        "unit": "h",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "huglin": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 183,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "powdery_mildew_gt": {
+        "value": null,
+        "unit": "points",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {},
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "tropical_days_nights": {
+        "value": null,
+        "unit": "d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "vpd": {
+        "value": null,
+        "unit": "kPa",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "winter_freeze": {
+        "value": 0.0,
+        "unit": "d",
+        "coverage": 0.039735099337748346,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 6,
+          "severe_days": 0,
+          "min_temp_c": 9.94385
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      }
+    },
+    "77680921": {
+      "bedd": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "botrytis_broome": {
+        "value": null,
+        "unit": "1",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": true,
+        "details": {},
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "budburst": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": true,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 181,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "cool_night": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "dew_point": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "dtr_ripening": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "window_start": "2027-08-01",
+          "window_end": "2027-09-30"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "frost": {
+        "value": null,
+        "unit": "h",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gdd_winkler": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gfv": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 245,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gsr": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gst": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "heat_hours": {
+        "value": null,
+        "unit": "h",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "huglin": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 183,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "powdery_mildew_gt": {
+        "value": null,
+        "unit": "points",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {},
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "tropical_days_nights": {
+        "value": null,
+        "unit": "d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "vpd": {
+        "value": null,
+        "unit": "kPa",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "winter_freeze": {
+        "value": 0.0,
+        "unit": "d",
+        "coverage": 0.06622516556291391,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 10,
+          "severe_days": 0,
+          "min_temp_c": 11.9946
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      }
+    },
+    "77799986": {
+      "bedd": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "botrytis_broome": {
+        "value": null,
+        "unit": "1",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": true,
+        "details": {},
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "budburst": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": true,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 181,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "cool_night": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "dew_point": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "dtr_ripening": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "window_start": "2027-08-01",
+          "window_end": "2027-09-30"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "frost": {
+        "value": null,
+        "unit": "h",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gdd_winkler": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gfv": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 245,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gsr": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gst": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "heat_hours": {
+        "value": null,
+        "unit": "h",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "huglin": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 183,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "powdery_mildew_gt": {
+        "value": null,
+        "unit": "points",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {},
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "tropical_days_nights": {
+        "value": null,
+        "unit": "d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "vpd": {
+        "value": null,
+        "unit": "kPa",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "winter_freeze": {
+        "value": null,
+        "unit": "d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      }
+    },
+    "77800065": {
+      "bedd": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "botrytis_broome": {
+        "value": null,
+        "unit": "1",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": true,
+        "details": {},
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "budburst": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": true,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 181,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "cool_night": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "dew_point": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "dtr_ripening": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "window_start": "2027-08-01",
+          "window_end": "2027-09-30"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "frost": {
+        "value": null,
+        "unit": "h",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gdd_winkler": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gfv": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 245,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gsr": {
+        "value": null,
+        "unit": "DOY",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "not configured"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "gst": {
+        "value": null,
+        "unit": "°C",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 214,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "heat_hours": {
+        "value": null,
+        "unit": "h",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "huglin": {
+        "value": null,
+        "unit": "°C·d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0,
+          "n_missing_days": 183,
+          "status": "no complete days in the period"
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "powdery_mildew_gt": {
+        "value": null,
+        "unit": "points",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {},
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "tropical_days_nights": {
+        "value": null,
+        "unit": "d",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "vpd": {
+        "value": null,
+        "unit": "kPa",
+        "coverage": 0.0,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 0
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      },
+      "winter_freeze": {
+        "value": 0.0,
+        "unit": "d",
+        "coverage": 0.052980132450331126,
+        "complete": false,
+        "class": null,
+        "estimated": false,
+        "details": {
+          "n_days": 8,
+          "severe_days": 0,
+          "min_temp_c": 13.6182
+        },
+        "status": "ok",
+        "computed_at": "2027-01-01T13:28:01.693273Z"
+      }
+    }
+  }
+}
